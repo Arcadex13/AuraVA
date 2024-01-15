@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aura</title>
+    <link rel="stylesheet" type="text/css" href="../static/styles.css">
+
+    <!-- iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="orb" id="orb"></div>
+    <div id="TextInput" class="d-flex">
+        <label for="chatbox"></label>
+        <input type="text" class="text-input" name="chatbox" id="chatbox" placeholder="Preguntame lo que quieras...">
+        <div class="mic-container">
+            <button id="MicBtn" class="mic" onclick="toggleMic()"><i class="bi bi-mic"></i></button>
+        </div>
+        <div class="enter-container">
+            <button id="EnterBtn" class="enter" onclick="almacenarYLimpiarTexto()"><i class="bx bx-chevron-right"></i> </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleMic() {
+        var micBtn = document.getElementById('MicBtn');
+        var orb = document.getElementById('orb');
+        var chatbox = document.getElementById('chatbox');
+
+        micBtn.classList.toggle('active');
+        orb.classList.toggle('active');
+        chatbox.classList.toggle('active');
+
+        // Verificar si el micrófono está activado
+        if (micBtn.classList.contains('active')) {
+            // Deshabilitar el input y mostrar mensaje
+            chatbox.disabled = true;
+            chatbox.placeholder = "Estoy silenciada. No puedo escucharte ni leerte.";
+        } else {
+            // Habilitar el input y restablecer mensaje
+            chatbox.disabled = false;
+            chatbox.placeholder = "Preguntame lo que quieras...";
+        }
+    }
+</script>
+
+<script>
+    function almacenarYLimpiarTexto() {
+        // Obtener el valor del chatbox
+        var texto = document.getElementById('chatbox').value;
+
+        // Limpiar el contenido del chatbox
+        document.getElementById('chatbox').value = '';
+    }
+</script>
+
+</body>
+</html>
