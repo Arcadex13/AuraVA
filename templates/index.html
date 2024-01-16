@@ -55,12 +55,21 @@
 
 <script>
     function almacenarYLimpiarTexto() {
-        // Obtener el valor del chatbox
-        var texto = document.getElementById('chatbox').value;
+            // Obtener el valor del chatbox
+            var texto = document.getElementById('chatbox').value;
 
-        // Limpiar el contenido del chatbox
-        document.getElementById('chatbox').value = '';
-    }
+            // Limpiar el contenido del chatbox
+            document.getElementById('chatbox').value = '';
+
+            // Enviar la variable al servidor usando fetch
+            fetch('/procesar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ texto: texto }),
+            });
+        }
 </script>
 
 </body>

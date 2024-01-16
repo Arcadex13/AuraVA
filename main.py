@@ -1,7 +1,7 @@
 import pyttsx3
 import requests
 import speech_recognition as sr
-from pprint import pprint
+from flask import Flask, request, render_template, jsonify
 from decouple import config
 from random import choice
 from utils import texto_inicio
