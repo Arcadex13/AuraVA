@@ -8,6 +8,9 @@
     <!-- css -->
     <link rel="stylesheet" type="text/css" href="styles.css">
 
+    <!-- logo -->
+    <link rel="shortcut icon" type="image/x-icon" href="imagen/logo.png">
+
     <!-- iconos -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
@@ -20,20 +23,27 @@
     <div id="TextInput" class="d-flex">
         <label for="chatbox"></label>
         <input type="text" class="text-input" name="chatbox" id="chatbox" placeholder="Preguntame lo que quieras...">
-        <div class="mic-container">
-            <button id="MicBtn" class="mic" onclick="toggleMic()"><i class="bi bi-mic"></i></button>
-        </div>
+
         <div class="enter-container">
             <button id="EnterBtn" class="enter" onclick="almacenarYLimpiarTexto()"><i class="bx bx-chevron-right"></i> </button>
         </div>
-        <div class="chat-container">
-            <button id="ChatBtn" class="chat" onclick=""><i class="bx bx-message-rounded-dots"></i> </button>
-        </div>
-    </div>
 
+    </div>
 </div>
 
- <script src="scripts.js"></script>
+<div class="paste-button">
+  <button class="button">MENU &nbsp; ▼</button>
+  <div class="dropdown-content">
+      <a id="AjustesBtn" href="#">Ajustes</a>
+      <a id="ModoBtn" href="#" onclick="cambiarModo()">Modo claro</a>
+      <a id="ChatBtn" href="#">Chat</a>
+      <a id="MicBtn" href="#" onclick="toggleMic()">Silenciar</a>
+  </div>
+</div>
+
+<script src="scripts.js"></script>
+<script src="controller.js"></script>
+<script src="/eel.js"></script>
 
 </body>
 </html>
