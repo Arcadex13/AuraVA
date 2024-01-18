@@ -9,6 +9,8 @@ from datetime import datetime
 from funcionessinconexion import (Abrir_Discord, Abrir_Calculadora)
 from funcionesconconexion import (ObtenerTiempoClima, ObtenerUltimasNoticias, BuscarEnWikipedia, BuscarEnGoogle,
                                   EnviarMensajeWhatsapp, ReproducirEnYoutube, MiIp)
+import os
+import eel
 
 NOMBREBOT = config('BOTNAME')
 
@@ -25,6 +27,7 @@ voz = engine.getProperty('voices')
 engine.setProperty('voice', voz[0].id)
 
 app = Flask(__name__)
+
 
 def Hablar(texto):
     engine.say(texto)
@@ -75,6 +78,7 @@ def TomarDatosUsuario():
             comando = 'None'
         return comando
 
+
 @app.route('/procesar', methods=['POST'])
 def procesar_texto():
     data = request.get_json()
@@ -118,7 +122,13 @@ def procesar_texto():
 
     return jsonify({'mensaje': 'Comando recibido exitosamente'})
 
+
 if __name__ == '__main__':
+
+    eel.init("templates")
+    os.system('start msedge.exe --app="http://localhost:8000/index.html"')
+    eel.start('index.html', mode=None, host='localhost', block=True)
+
     SaludarUsuario()
     while True:
         comando = TomarDatosUsuario().lower()
@@ -158,5 +168,3 @@ if __name__ == '__main__':
             Hablar(f'La temperatura actual es {temperatura} ºC')
             Hablar(f'La sensacion termica actual es {sensacion} ºC')
             Hablar(f'El tiempo actual es {tiempo}')
-
-
