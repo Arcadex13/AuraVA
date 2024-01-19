@@ -1,4 +1,3 @@
-import boto3
 import pyttsx3
 import requests
 import speech_recognition as sr
@@ -13,20 +12,17 @@ from funcionesconconexion import (ObtenerTiempoClima, ObtenerUltimasNoticias, Bu
 
 NOMBREBOT = config('BOTNAME')
 
-# Configurar el cliente de Amazon Polly
-polly_client = boto3.client('polly', region_name='es-Es')
+engine = pyttsx3.init('sapi5')
 
-# Obtener la voz de Joanna
-voices = polly_client.describe_voices(LanguageCode='es-ES')['Voices']
-joanna_voice = next((voice for voice in voices if voice['Name'] == 'Joanna'), None)
-
-engine = pyttsx3.init()
-
-# Configurar la voz de Joanna
+# Set Rate
 engine.setProperty('rate', 190)
-engine.setProperty('volume', 1.0)
-engine.setProperty('voice', joanna_voice['Id'])
 
+# Set Volume
+engine.setProperty('volume', 1.0)
+
+# Set Voice (Female)
+voz = engine.getProperty('voices')
+engine.setProperty('voice', voz[0].id)
 
 app = Flask(__name__)
 
