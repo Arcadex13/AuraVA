@@ -83,6 +83,12 @@ body {
 .enter-container {
     position: relative;
 }
+.enter.active{
+    box-shadow:
+        0 0 10px #fff,
+        -10px 0 15px red,
+        10px 0 15px red;
+}
 
 .enter {
     background-color: black;
@@ -114,7 +120,7 @@ body {
   z-index: 2; /* Asegura que el menú esté sobre otros elementos si es necesario */
 }
 
-.button {
+.MenuBtn {
   background-color: violet;
   color: black;
   padding: 10px 15px;

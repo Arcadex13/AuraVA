@@ -2,10 +2,12 @@
         var micBtn = document.getElementById('MicBtn');
         var orb = document.getElementById('orb');
         var chatbox = document.getElementById('chatbox');
+        var enter = document.getElementById('EnterBtn');
 
         micBtn.classList.toggle('active');
         orb.classList.toggle('active');
         chatbox.classList.toggle('active');
+        enter.classList.toggle('active');
 
         // Verificar si el micrófono está activado
         if (micBtn.classList.contains('active')) {
