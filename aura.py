@@ -26,9 +26,11 @@ engine.setProperty('voice', voz[0].id)
 
 app = Flask(__name__)
 
+
 def Hablar(texto):
     engine.say(texto)
     engine.runAndWait()
+
 
 def SaludarUsuario():
     hora = datetime.now().hour
@@ -38,7 +40,8 @@ def SaludarUsuario():
         Hablar(f'Buenas tardes')
     elif hora >= 20 and hora <= 23:
         Hablar(f'Buenas noches')
-    Hablar(f"Soy {NOMBREBOT}. ¿Cómo puedo ayudarte?")
+    Hablar(f"Soy {NOMBREBOT}, ¿Cómo puedo ayudarte?")
+
 
 def TomarDatosUsuario():
     escuchar = sr.Recognizer()
