@@ -14,7 +14,6 @@
         });
     }
 
-
     document.getElementById('chatbox').addEventListener('keypress', function (event) {
     // Verifica si la tecla presionada es "Enter"
     if (event.key === 'Enter') {
@@ -28,70 +27,84 @@
         // Obtén el cuerpo de la página
         var cuerpo = document.body;
         var enlaceModo = document.getElementById('ModoBtn');
+        var botonModoTexto = document.getElementById('ModoTextoBtn');
+        var botonModoVoz = document.getElementById('ModoVozBtn');
 
         // Cambia el fondo y el texto del enlace dependiendo del estado actual
         if (cuerpo.style.backgroundColor === "white") {
-          cuerpo.style.backgroundColor = "black";
-          enlaceModo.innerText = "Modo claro";
+            // Modo oscuro
+            cuerpo.style.backgroundColor = "black";
+            enlaceModo.innerText = "Modo claro";
+            // Ajusta el color del texto de los botones al modo oscuro
+            botonModoTexto.style.color = "white";
+            botonModoVoz.style.color = "white";
         } else {
-          cuerpo.style.backgroundColor = "white";
-          enlaceModo.innerText = "Modo oscuro";
+            // Modo claro
+            cuerpo.style.backgroundColor = "white";
+            enlaceModo.innerText = "Modo oscuro";
+            // Ajusta el color del texto de los botones al modo claro
+            botonModoTexto.style.color = "black";
+            botonModoVoz.style.color = "black";
         }
-     }
+    }
+
 
     function ModoTexto() {
-    var orb = document.getElementById('orb');
-    var chatbox = document.getElementById('chatbox');
-    var enter = document.getElementById('EnterBtn');
-    var modoText = document.querySelector('.ModoText');
-    var modoVoice = document.querySelector('.ModoVoice');
+        var orb = document.getElementById('orb');
+        var chatbox = document.getElementById('chatbox');
+        var enter = document.getElementById('EnterBtn');
+        var modoText = document.querySelector('.ModoText');
+        var modoVoice = document.querySelector('.ModoVoice');
+        var menuBtn = document.querySelector('.MenuBtn');
 
-    var chatboxVisible = chatbox.style.display === 'block';
+        var chatboxVisible = chatbox.style.display === 'block';
 
-    if (chatboxVisible) {
-        // Ocultar el chatbox y el botón de enviar
-        chatbox.style.display = 'none';
-        enter.style.display = 'none';
+        if (chatboxVisible) {
+            // Ocultar el chatbox y el botón de enviar
+            chatbox.style.display = 'none';
+            enter.style.display = 'none';
 
-        // Remover la clase para la distancia de los botones con el orb y la clase 'active'
-        modoText.classList.remove('distanciaBotones', 'active');
+            // Remover la clase para la distancia de los botones con el orb y la clase 'active'
+            modoText.classList.remove('distanciaBotones', 'active');
 
-        // Agregar la clase para separar cuando ModoTexto no está activado
-        modoText.classList.add('no-modo-texto');
+            // Agregar la clase para separar cuando ModoTexto no está activado
+            modoText.classList.add('no-modo-texto');
 
-        // Simular la desactivación del orb
-        orb.classList.remove('active', 'escritura');
+            // Simular la desactivación del orb
+            orb.classList.remove('active', 'escritura');
 
-        // Remover la clase 'active' del contenedor de modo
-        document.querySelector('.modo-container').classList.remove('active');
+            // Remover la clase 'active' del contenedor de modo
+            document.querySelector('.modo-container').classList.remove('active');
 
-        // Remover la clase 'escritura' y 'hover' de los botones ModoText y ModoVoice
-        modoText.classList.remove('escritura', 'hover');
-        modoVoice.classList.remove('escritura', 'hover');
-    } else {
-        // Mostrar el chatbox y el botón de enviar
-        chatbox.style.display = 'block';
-        enter.style.display = 'block';
+            // Remover la clase 'escritura' y 'hover' de los botones ModoText y ModoVoice
+            modoText.classList.remove('escritura', 'hover');
+            modoVoice.classList.remove('escritura', 'hover');
 
-        // Añadir la clase para la distancia de los botones con el orb y la clase 'active'
-        modoText.classList.add('distanciaBotones', 'active');
+            menuBtn.classList.remove('escritura');
+        } else {
+            // Mostrar el chatbox y el botón de enviar
+            chatbox.style.display = 'block';
+            enter.style.display = 'block';
 
-        // Quitar la clase de separación cuando ModoTexto está activado
-        modoText.classList.remove('no-modo-texto');
+            // Añadir la clase para la distancia de los botones con el orb y la clase 'active'
+            modoText.classList.add('distanciaBotones', 'active');
 
-        // Simular la activación del orb y agregar la clase 'escritura'
-        orb.classList.add('active', 'escritura');
+            // Quitar la clase de separación cuando ModoTexto está activado
+            modoText.classList.remove('no-modo-texto');
 
-        // Añadir la clase 'active' al contenedor de modo
-        document.querySelector('.modo-container').classList.add('active');
+            // Simular la activación del orb y agregar la clase 'escritura'
+            orb.classList.add('active', 'escritura');
 
-        // Añadir la clase 'escritura' y 'hover' a los botones ModoText y ModoVoice
-        modoText.classList.add('escritura', 'hover');
-        modoVoice.classList.add('escritura', 'hover');
+            // Añadir la clase 'active' al contenedor de modo
+            document.querySelector('.modo-container').classList.add('active');
+
+            // Añadir la clase 'escritura' y 'hover' a los botones ModoText y ModoVoice
+            modoText.classList.add('escritura', 'hover');
+            modoVoice.classList.add('escritura', 'hover');
+
+             menuBtn.classList.add('escritura');
+        }
     }
-}
-
-
 
 
 

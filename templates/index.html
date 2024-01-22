@@ -27,15 +27,15 @@
             <button id="EnterBtn" class="enter" name="EnterBtn" onclick="almacenarYLimpiarTexto()" style="display: none;"><i class="bx bx-chevron-right"></i> </button>
         </div>
         <div class="modo-container">
-            <div class="ModoText" onclick="ModoTexto()">Modo Texto</div>
-            <div class="ModoVoice" onclick="ModoVoice()">Modo Voz</div>
+            <div id="ModoTextoBtn" class="ModoText" onclick="ModoTexto()">Modo Texto</div>
+            <div id="ModoVozBtn" class="ModoVoice" onclick="ModoVoice()">Modo Voz</div>
         </div>
     </div>
 </div>
 
 
 <div class="menu-button">
-  <button class="MenuBtn">MENU &nbsp; ▼</button>
+  <button class="MenuBtn">MENU ▼</button>
   <div class="dropdown-content">
       <a id="ModoBtn" href="#" onclick="cambiarModo()">Modo claro</a>
       <a id="ChatBtn" href="#">Chat</a>
@@ -43,8 +43,6 @@
 </div>
 
 <script src="scripts.js"></script>
-<script src="controller.js"></script>
-<script src="/eel.js"></script>
 
 </body>
 </html>
