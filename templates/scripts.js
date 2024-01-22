@@ -67,9 +67,6 @@
             // Remover la clase para la distancia de los botones con el orb y la clase 'active'
             modoText.classList.remove('distanciaBotones', 'active');
 
-            // Agregar la clase para separar cuando ModoTexto no está activado
-            modoText.classList.add('no-modo-texto');
-
             // Simular la desactivación del orb
             orb.classList.remove('active', 'escritura');
 
@@ -89,9 +86,6 @@
             // Añadir la clase para la distancia de los botones con el orb y la clase 'active'
             modoText.classList.add('distanciaBotones', 'active');
 
-            // Quitar la clase de separación cuando ModoTexto está activado
-            modoText.classList.remove('no-modo-texto');
-
             // Simular la activación del orb y agregar la clase 'escritura'
             orb.classList.add('active', 'escritura');
 
@@ -105,14 +99,6 @@
              menuBtn.classList.add('escritura');
         }
     }
-
-
-
-
-
-
-
-
 
 
 
