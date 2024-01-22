@@ -101,7 +101,3 @@
             modoText.innerText = "SALIR Modo Texto"
         }
     }
-
-
-
-
