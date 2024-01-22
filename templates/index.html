@@ -22,22 +22,23 @@
     <div class="orb" id="orb"></div>
     <div id="TextInput" class="d-flex">
         <label for="chatbox"></label>
-        <input type="text" class="text-input" name="chatbox" id="chatbox" placeholder="Preguntame lo que quieras...">
-
+        <input type="text" class="text-input" name="chatbox" id="chatbox" placeholder="Preguntame lo que quieras..." style="display: none;">
         <div class="enter-container">
-            <button id="EnterBtn" class="enter" name="EnterBtn" onclick="almacenarYLimpiarTexto()"><i class="bx bx-chevron-right"></i> </button>
+            <button id="EnterBtn" class="enter" name="EnterBtn" onclick="almacenarYLimpiarTexto()" style="display: none;"><i class="bx bx-chevron-right"></i> </button>
         </div>
-
+        <div class="modo-container">
+            <div class="ModoText" onclick="ModoTexto()">Modo Texto</div>
+            <div class="ModoVoice" onclick="ModoVoice()">Modo Voz</div>
+        </div>
     </div>
 </div>
 
-<div class="paste-button">
+
+<div class="menu-button">
   <button class="MenuBtn">MENU &nbsp; ▼</button>
   <div class="dropdown-content">
-      <a id="AjustesBtn" href="#">Ajustes</a>
       <a id="ModoBtn" href="#" onclick="cambiarModo()">Modo claro</a>
       <a id="ChatBtn" href="#">Chat</a>
-      <a id="MicBtn" href="#" onclick="toggleMic()">Silenciar</a>
   </div>
 </div>
 

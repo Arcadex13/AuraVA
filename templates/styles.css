@@ -32,14 +32,14 @@ body {
         10px 0 60px blue;
 }
 
-.orb.active {
+.orb.escritura{
     box-shadow:
-        inset 0 0 50px red,
-        inset 20px 0 60px red,
-        inset -20px 0 60px orange,
-        0 0 50px #fff,
-        -10px 0 60px red,
-        10px 0 60px orange;
+        inset 0 0 50px #00FFD4,
+        inset 20px 0 60px #00FFFF,
+        inset -20px 0 60px black,
+        0 0 50px #00FFFF,
+        -10px 0 60px #00FFB9,
+        10px 0 60px #00FFB9;
 }
 
 
@@ -112,7 +112,7 @@ body {
 }
 
 /* MENU */
-.paste-button {
+.menu-button {
   position: absolute;
   top: 40px; /* Ajusta la distancia desde la parte superior según sea necesario */
   left: 40px; /* Ajusta la distancia desde la izquierda según sea necesario */
@@ -168,11 +168,64 @@ body {
   border-radius: 0px 0px 13px 13px;
 }
 
-.paste-button:hover button {
+.menu-button:hover button {
   border-radius: 15px 15px 0px 0px;
 }
 
-.paste-button:hover .dropdown-content {
+.menu-button:hover .dropdown-content {
   display: block;
 }
 
+/* MODOS */
+
+.modo-container {
+    display: flex;
+    gap: 20px; /* Separación entre los botones */
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.modo-container.active {
+    margin-top: 10px; /* Ajusta la separación cuando ModoTexto está activado */
+}
+
+
+.ModoText, .ModoVoice {
+    font-size: 15px;
+    padding: 0.7em 2.7em;
+    letter-spacing: 0.06em;
+    position: relative;
+    font-family: inherit;
+    border-radius: 0.6em;
+    overflow: hidden;
+    transition: all 0.3s;
+    line-height: 1.4em;
+    border: 2px solid violet;
+    background: transparent;
+    box-shadow: inset 0 0 10px violet, 0 0 9px 3px violet;
+    color: white;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+     margin-top: 20px;
+}
+
+.ModoText:hover, .ModoVoice:hover {
+    color: violet;
+    box-shadow: inset 0 0 10px violet, 0 0 9px 3px violet;
+}
+
+.ModoText.escritura, .ModoVoice.escritura{
+    color: white;
+    border: 2px solid #00FFFF;
+    box-shadow:
+        inset 0 0 10px #00FFFF,
+        0 0 9px 3px #00FFFF;
+
+}
+
+.ModoText.escritura:hover, .ModoVoice.escritura:hover {
+    color: #00FFFF;
+    box-shadow: inset 0 0 10px #00FFFF, 0 0 9px 3px #00FFFF;
+}
