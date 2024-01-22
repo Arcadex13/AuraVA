@@ -1,1 +1,17 @@
-Error en la lógica del asistente: Could not find PyAudio; check installation
+Escuchando....
+Traceback (most recent call last):
+  File "C:\Users\ferna\Documents\GitHub\AuraVA\main.py", line 27, in <module>
+    main()
+  File "C:\Users\ferna\Documents\GitHub\AuraVA\main.py", line 23, in main
+    aura.Aura()
+  File "C:\Users\ferna\Documents\GitHub\AuraVA\aura.py", line 71, in Aura
+    comando = TomarDatosUsuario().lower()
+  File "C:\Users\ferna\Documents\GitHub\AuraVA\aura.py", line 47, in TomarDatosUsuario
+    audio = escuchar.listen(source)
+  File "C:\Users\ferna\AppData\Local\Programs\Python\Python38\lib\site-packages\speech_recognition\__init__.py", line 620, in listen
+    buffer = source.stream.read(source.CHUNK)
+  File "C:\Users\ferna\AppData\Local\Programs\Python\Python38\lib\site-packages\speech_recognition\__init__.py", line 161, in read
+    return self.pyaudio_stream.read(size, exception_on_overflow=False)
+  File "C:\Users\ferna\AppData\Local\Programs\Python\Python38\lib\site-packages\pyaudio\__init__.py", line 570, in read
+    return pa.read_stream(self._stream, num_frames,
+KeyboardInterrupt
