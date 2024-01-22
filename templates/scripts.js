@@ -13,7 +13,7 @@
         if (micBtn.classList.contains('active')) {
             // Deshabilitar el input y cambiar texto a "Desilenciar"
             chatbox.disabled = true;
-            chatbox.placeholder = "Estoy silenciada. No puedo escucharte ni leerte.";
+            chatbox.placeholder = "Estoy silenciada. Para poder escucharte ves a Menu >> Desilenciar.";
             micBtn.innerText = "Desilenciar";
         } else {
             // Habilitar el input y cambiar texto a "Silenciar"
@@ -39,7 +39,6 @@
             body: JSON.stringify({ texto: texto }),
         });
     }
-
     document.getElementById('chatbox').addEventListener('keypress', function (event) {
     // Verifica si la tecla presionada es "Enter"
     if (event.key === 'Enter') {
@@ -63,3 +62,9 @@
       enlaceModo.innerText = "Modo oscuro";
     }
   }
+
+
+    function recibirtexto(){
+
+
+    }
