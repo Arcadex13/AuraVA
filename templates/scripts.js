@@ -63,6 +63,7 @@
             // Ocultar el chatbox y el botón de enviar
             chatbox.style.display = 'none';
             enter.style.display = 'none';
+            modoVoice.style.display = 'block';
 
             // Remover la clase para la distancia de los botones con el orb y la clase 'active'
             modoText.classList.remove('distanciaBotones', 'active');
@@ -77,11 +78,12 @@
             modoText.classList.remove('escritura', 'hover');
             modoVoice.classList.remove('escritura', 'hover');
 
-            menuBtn.classList.remove('escritura');
+            modoText.innerText = "Modo Texto"
         } else {
             // Mostrar el chatbox y el botón de enviar
             chatbox.style.display = 'block';
             enter.style.display = 'block';
+            modoVoice.style.display = 'none';
 
             // Añadir la clase para la distancia de los botones con el orb y la clase 'active'
             modoText.classList.add('distanciaBotones', 'active');
@@ -96,7 +98,7 @@
             modoText.classList.add('escritura', 'hover');
             modoVoice.classList.add('escritura', 'hover');
 
-             menuBtn.classList.add('escritura');
+            modoText.innerText = "SALIR Modo Texto"
         }
     }
 

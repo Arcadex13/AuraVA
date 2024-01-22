@@ -131,10 +131,6 @@ body {
   cursor: pointer;
 }
 
-.MenuBtn.escritura{
-    background-color: #00FFFF;
-}
-
 .dropdown-content {
   display: none;
   font-size: 13px;
