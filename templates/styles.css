@@ -71,31 +71,17 @@ body {
 
 }
 
-.text-input.active {
-    position: center;
-    box-shadow:
-        0 0 10px #fff,
-        -10px 0 15px red,
-        10px 0 15px red;
-
-}
-
 .enter-container {
     position: relative;
 }
-.enter.active{
-    box-shadow:
-        0 0 10px #fff,
-        -10px 0 15px red,
-        10px 0 15px red;
-}
 
 .enter {
+    margin-top: 65px;
     background-color: black;
     border: 1px solid #fed4ff;
     border-radius: 25%;
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
     cursor: pointer;
     outline: none;
     display: flex;
@@ -104,7 +90,7 @@ body {
     color: white;
     position: absolute;
     top: 50%;
-    transform: translateY(-120%);
+    transform: translateY(-265%);
     right: -50px;
     top: 9px;
     box-shadow:
