@@ -23,30 +23,30 @@
     });
 
 
-    function cambiarModo() {
-        // Obtén el cuerpo de la página
-        var cuerpo = document.body;
-        var enlaceModo = document.getElementById('ModoBtn');
-        var botonModoTexto = document.getElementById('ModoTextoBtn');
-        var botonModoVoz = document.getElementById('ModoVozBtn');
+function cambiarModo() {
+// Obtén el cuerpo de la página
+    var cuerpo = document.body;
+    var enlaceModo = document.getElementById('ModoBtn');
+    var botonModoTexto = document.getElementById('ModoTextoBtn');
+    var botonModoVoz = document.getElementById('ModoVozBtn');
 
-        // Cambia el fondo y el texto del enlace dependiendo del estado actual
-        if (cuerpo.style.backgroundColor === "white") {
-            // Modo oscuro
-            cuerpo.style.backgroundColor = "black";
-            enlaceModo.innerText = "Modo claro";
-            // Ajusta el color del texto de los botones al modo oscuro
-            botonModoTexto.style.color = "white";
-            botonModoVoz.style.color = "white";
-        } else {
-            // Modo claro
-            cuerpo.style.backgroundColor = "white";
-            enlaceModo.innerText = "Modo oscuro";
-            // Ajusta el color del texto de los botones al modo claro
-            botonModoTexto.style.color = "black";
-            botonModoVoz.style.color = "black";
-        }
+    // Cambia el fondo y el texto del enlace dependiendo del estado actual
+    if (cuerpo.style.backgroundColor === "white") {
+    // Modo oscuro
+        cuerpo.style.backgroundColor = "black";
+        enlaceModo.innerText = "Modo claro";
+        // Ajusta el color del texto de los botones al modo oscuro
+        botonModoTexto.style.color = "white";
+        botonModoVoz.style.color = "white";
+    } else {
+    // Modo claro
+        cuerpo.style.backgroundColor = "white";
+        enlaceModo.innerText = "Modo oscuro";
+        // Ajusta el color del texto de los botones al modo claro
+        botonModoTexto.style.color = "black";
+        botonModoVoz.style.color = "black";
     }
+}
 
 
     function ModoTexto() {
