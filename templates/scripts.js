@@ -75,8 +75,8 @@
             document.querySelector('.modo-container').classList.remove('active');
 
             // Remover la clase 'escritura' y 'hover' de los botones ModoText y ModoVoice
-            modoText.classList.remove('escritura', 'hover');
-            modoVoice.classList.remove('escritura', 'hover');
+            modoText.classList.remove('escritura');
+            modoVoice.classList.remove('escritura');
 
             modoText.innerText = "Modo Texto"
         } else {
@@ -95,18 +95,19 @@
             document.querySelector('.modo-container').classList.add('active');
 
             // Añadir la clase 'escritura' y 'hover' a los botones ModoText y ModoVoice
-            modoText.classList.add('escritura', 'hover');
-            modoVoice.classList.add('escritura', 'hover');
+            modoText.classList.add('escritura');
+            modoVoice.classList.add('escritura');
 
             modoText.innerText = "SALIR Modo Texto"
         }
     }
 
-        function ModoVoice() {
+    function ModoVoice() {
         var orb = document.getElementById('orb');
         var modoText = document.querySelector('.ModoText');
         var modoVoice = document.querySelector('.ModoVoice');
         var menuBtn = document.querySelector('.MenuBtn');
+        var escuchar = document.querySelector('.escucha-container')
 
         // Verificar si el modo voz está activo
         var modoVoiceActivo = modoVoice.classList.contains('voz');
@@ -116,11 +117,14 @@
             orb.style.display = 'none';
             modoText.style.display = 'none';
 
+            // Mostrar el contenedor de escucha
+            escuchar.style.display='flex';
+
             // Añadir la clase 'active' al contenedor de modo
             document.querySelector('.modo-container').classList.add('active');
 
             // Añadir la clase 'voz' y 'hover' al botón de modo voz
-            modoVoice.classList.add('voz', 'hover');
+            modoVoice.classList.add('voz');
 
             // Cambiar el texto del botón a "Salir Modo Voz"
             modoVoice.innerText = "SALIR Modo Voz";
@@ -129,11 +133,14 @@
             orb.style.display = 'block';
             modoText.style.display = 'block';
 
+            // Ocultar el contenedor de escucha
+            escuchar.style.display='none';
+
             // Remover la clase 'active' del contenedor de modo
             document.querySelector('.modo-container').classList.remove('active');
 
             // Remover la clase 'voz' y 'hover' del botón de modo voz
-            modoVoice.classList.remove('voz', 'hover');
+            modoVoice.classList.remove('voz');
 
             // Cambiar el texto del botón a "Modo Voz"
             modoVoice.innerText = "Modo Voz";
