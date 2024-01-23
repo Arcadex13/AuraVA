@@ -1,4 +1,6 @@
 import multiprocessing
+
+
 def IniciarAura():
     # Code for process 1
     print("Proceso 1 funcionando.")
