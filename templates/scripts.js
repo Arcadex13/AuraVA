@@ -23,30 +23,30 @@
     });
 
 
-    function cambiarModo() {
-        // Obtén el cuerpo de la página
-        var cuerpo = document.body;
-        var enlaceModo = document.getElementById('ModoBtn');
-        var botonModoTexto = document.getElementById('ModoTextoBtn');
-        var botonModoVoz = document.getElementById('ModoVozBtn');
+function cambiarModo() {
+// Obtén el cuerpo de la página
+    var cuerpo = document.body;
+    var enlaceModo = document.getElementById('ModoBtn');
+    var botonModoTexto = document.getElementById('ModoTextoBtn');
+    var botonModoVoz = document.getElementById('ModoVozBtn');
 
-        // Cambia el fondo y el texto del enlace dependiendo del estado actual
-        if (cuerpo.style.backgroundColor === "white") {
-            // Modo oscuro
-            cuerpo.style.backgroundColor = "black";
-            enlaceModo.innerText = "Modo claro";
-            // Ajusta el color del texto de los botones al modo oscuro
-            botonModoTexto.style.color = "white";
-            botonModoVoz.style.color = "white";
-        } else {
-            // Modo claro
-            cuerpo.style.backgroundColor = "white";
-            enlaceModo.innerText = "Modo oscuro";
-            // Ajusta el color del texto de los botones al modo claro
-            botonModoTexto.style.color = "black";
-            botonModoVoz.style.color = "black";
-        }
+    // Cambia el fondo y el texto del enlace dependiendo del estado actual
+    if (cuerpo.style.backgroundColor === "white") {
+    // Modo oscuro
+        cuerpo.style.backgroundColor = "black";
+        enlaceModo.innerText = "Modo claro";
+        // Ajusta el color del texto de los botones al modo oscuro
+        botonModoTexto.style.color = "white";
+        botonModoVoz.style.color = "white";
+    } else {
+    // Modo claro
+        cuerpo.style.backgroundColor = "white";
+        enlaceModo.innerText = "Modo oscuro";
+        // Ajusta el color del texto de los botones al modo claro
+        botonModoTexto.style.color = "black";
+        botonModoVoz.style.color = "black";
     }
+}
 
 
     function ModoTexto() {
@@ -75,8 +75,8 @@
             document.querySelector('.modo-container').classList.remove('active');
 
             // Remover la clase 'escritura' y 'hover' de los botones ModoText y ModoVoice
-            modoText.classList.remove('escritura', 'hover');
-            modoVoice.classList.remove('escritura', 'hover');
+            modoText.classList.remove('escritura');
+            modoVoice.classList.remove('escritura');
 
             modoText.innerText = "Modo Texto"
         } else {
@@ -95,54 +95,59 @@
             document.querySelector('.modo-container').classList.add('active');
 
             // Añadir la clase 'escritura' y 'hover' a los botones ModoText y ModoVoice
-            modoText.classList.add('escritura', 'hover');
-            modoVoice.classList.add('escritura', 'hover');
+            modoText.classList.add('escritura');
+            modoVoice.classList.add('escritura');
 
             modoText.innerText = "SALIR Modo Texto"
         }
     }
 
     function ModoVoice() {
-    var orb = document.getElementById('orb');
-    var modoText = document.querySelector('.ModoText');
-    var modoVoice = document.querySelector('.ModoVoice');
-    var menuBtn = document.querySelector('.MenuBtn');
+        var orb = document.getElementById('orb');
+        var modoText = document.querySelector('.ModoText');
+        var modoVoice = document.querySelector('.ModoVoice');
+        var menuBtn = document.querySelector('.MenuBtn');
+        var escuchar = document.querySelector('.escucha-container')
 
-    // Verificar si el modo voz está activo
-    var modoVoiceActivo = orb.classList.contains('audio-wave');
+        // Verificar si el modo voz está activo
+        var modoVoiceActivo = modoVoice.classList.contains('voz');
 
-    if (!modoVoiceActivo) {
-        // Ocultar el orb y el botón de modo texto
-        orb.style.display = 'none';
-        modoText.style.display = 'none';
+        if (!modoVoiceActivo) {
+            // Ocultar el orb y el botón de modo texto
+            orb.style.display = 'none';
+            modoText.style.display = 'none';
 
-        // Añadir la clase 'active' al contenedor de modo
-        document.querySelector('.modo-container').classList.add('active');
+            // Mostrar el contenedor de escucha
+            escuchar.style.display='flex';
 
-        // Añadir la clase 'voz' y 'hover' al botón de modo voz
-        modoVoice.classList.add('voz', 'hover');
+            // Añadir la clase 'active' al contenedor de modo
+            document.querySelector('.modo-container').classList.add('active');
 
-        // Cambiar el texto del botón a "Salir Modo Voz"
-        modoVoice.innerText = "Salir Modo Voz";
-        // Agregar la clase 'audio-wave' al orb para indicar que el modo voz está activo
-        orb.classList.add('audio-wave');
-    } else {
-        // Mostrar el orb y el botón de modo texto
-        orb.style.display = 'block';
-        modoText.style.display = 'block';
+            // Añadir la clase 'voz' y 'hover' al botón de modo voz
+            modoVoice.classList.add('voz');
 
-        // Remover la clase 'active' del contenedor de modo
-        document.querySelector('.modo-container').classList.remove('active');
+            // Cambiar el texto del botón a "Salir Modo Voz"
+            modoVoice.innerText = "SALIR Modo Voz";
+        } else {
+            // Mostrar el orb y el botón de modo texto
+            orb.style.display = 'block';
+            modoText.style.display = 'block';
 
-        // Remover la clase 'voz' y 'hover' del botón de modo voz
-        modoVoice.classList.remove('voz', 'hover');
+            // Ocultar el contenedor de escucha
+            escuchar.style.display='none';
 
-        // Cambiar el texto del botón a "Modo Voz"
-        modoVoice.innerText = "Modo Voz";
-        // Remover la clase 'audio-wave' del orb para indicar que el modo voz está desactivado
-        orb.classList.remove('audio-wave');
+            // Remover la clase 'active' del contenedor de modo
+            document.querySelector('.modo-container').classList.remove('active');
+
+            // Remover la clase 'voz' y 'hover' del botón de modo voz
+            modoVoice.classList.remove('voz');
+
+            // Cambiar el texto del botón a "Modo Voz"
+            modoVoice.innerText = "Modo Voz";
+        }
     }
-}
+
+
 
 
 
